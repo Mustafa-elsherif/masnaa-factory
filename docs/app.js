@@ -154,8 +154,21 @@
       : '<path d="M8 5l11 7-11 7z"/>';
     schedule();
   });
-  $("speed").addEventListener("input", schedule);
-  $("ratio").addEventListener("input", setLevel);
+  // Remember the two sliders for the next visit; storage can be missing or blocked.
+  function remember() {
+    try { localStorage.setItem("masnaa", JSON.stringify({ speed: $("speed").value, ratio: $("ratio").value })); } catch { /* not kept */ }
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem("masnaa") || "{}");
+    if (saved.speed) $("speed").value = saved.speed;
+    if (saved.ratio) $("ratio").value = saved.ratio;
+  } catch { /* defaults */ }
+  $("speed").addEventListener("input", () => { schedule(); remember(); });
+  $("ratio").addEventListener("input", () => { setLevel(); remember(); });
+  // Space pauses and resumes, unless a slider has the focus.
+  document.addEventListener("keydown", (e) => {
+    if (e.code === "Space" && e.target.tagName !== "INPUT" && e.target.tagName !== "BUTTON") { e.preventDefault(); $("play").click(); }
+  });
 
   buildMachines();
   Promise.all(["model.json", "replay.json", "results.json"].map((f) => fetch(f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })))
