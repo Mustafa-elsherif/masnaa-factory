@@ -14,6 +14,9 @@ def exercise(page, port, width):
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.goto(f"http://127.0.0.1:{port}/", wait_until="networkidle")
     page.wait_for_function("document.querySelector('#t-runs').textContent !== '0'")
+    page.evaluate("localStorage.clear()")
+    page.reload(wait_until="networkidle")
+    page.wait_for_function("document.querySelector('#t-runs').textContent !== '0'")
     assert page.inner_text("#dial-value") == "13%"
     page.click("#play")
     runs = page.inner_text("#t-runs")
