@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import features, trees
+from . import drift, features, trees
 from .data import TYPES, Readings
 
 COLUMNS = ("type", "air_k", "process_k", "speed_rpm", "torque_nm", "wear_min")
@@ -69,6 +69,8 @@ def main(argv: list[str] | None = None) -> int:
     score = commands.add_parser("score", help="rate runs from a CSV file")
     score.add_argument("file", type=Path)
     score.add_argument("--json", action="store_true")
+    watch = commands.add_parser("drift", help="compare runs from a CSV file with the training runs")
+    watch.add_argument("file", type=Path)
     commands.add_parser("columns", help="show the columns the file needs")
     args = parser.parse_args(argv)
     if args.action == "columns":
@@ -83,6 +85,12 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, UnicodeDecodeError, InputError) as exc:
         print(f"masnaa: {exc}", file=sys.stderr)
         return 2
+    if args.action == "drift":
+        text = (resources.files("masnaa") / "profile.json").read_text(encoding="utf-8")
+        result = drift.against_profile(json.loads(text), features.both(data), features.NAMES)
+        for name, entry in result.items():
+            print(f"{name:20} {entry['index']:8.3f}  {entry['verdict']}")
+        return 1 if any(e["verdict"] == "changed" for e in result.values()) else 0
     with resources.as_file(resources.files("masnaa") / "model.json") as path:
         payload = trees.load(path)
     risk = 1 / (1 + np.exp(-trees.score(payload, features.both(data))))
