@@ -14,7 +14,7 @@ from sklearn.metrics import average_precision_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from masnaa import features, rules, trees
+from masnaa import drift, features, rules, tools, trees
 from masnaa.data import MODE_NAMES, MODES, fetch, read, split
 from masnaa.evaluate import at_threshold, bootstrap, choose_threshold
 
@@ -86,6 +86,25 @@ def main() -> None:
     ).importances_mean
     ranked = sorted(zip(features.NAMES, importance, strict=True), key=lambda kv: -kv[1])
     report["importance"] = {name: round(float(value), 4) for name, value in ranked}
+    report["drift_train_to_test"] = drift.report(features.both(train), features.both(test),
+                                                 features.NAMES)  # fmt: skip
+    probabilities = model.predict_proba(make(test))[:, 1]
+    edges = [0, 0.01, 0.05, 0.2, 0.5, 1.0001]
+    report["calibration"] = [
+        {"predicted": f"{a:.0%} to {min(b, 1):.0%}", "runs": int(m.sum()),
+         "mean_predicted": round(float(probabilities[m].mean()), 4),
+         "observed": round(float(test.failed[m].mean()), 4)}
+        for a, b in zip(edges, edges[1:], strict=False)
+        if (m := (probabilities >= a) & (probabilities < b)).any()
+    ]  # fmt: skip
+    # The tool policy is chosen on all earlier runs and priced on the later ones.
+    earlier = train.take(np.arange(len(train)))
+    chosen = tools.best_limit(earlier, change=args.alarm, failure=args.miss)
+    report["tool_change"] = {
+        "chosen_on_training_runs": chosen,
+        "on_test_runs": tools.policy_cost(test, chosen["limit_min"], args.alarm, args.miss),
+        "no_policy_on_test_runs": tools.policy_cost(test, 10_000, args.alarm, args.miss),
+    }
     payload = trees.export(model, features.NAMES)
     payload["threshold"] = threshold
     payload["costs"] = report["costs"]
@@ -101,7 +120,8 @@ def main() -> None:
     replay["mode"] = [MODE_NAMES[MODES[int(np.argmax(r))]] if r.any() else "" for r in test.modes]
     (ROOT / "docs" / "replay.json").write_text(json.dumps(replay, separators=(",", ":")) + "\n")
     (ROOT / "docs" / "results.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({k: report[k] for k in ("by_mode", "importance")}, indent=1))
+    keys = ("by_mode", "importance", "drift_train_to_test", "calibration", "tool_change")
+    print(json.dumps({k: report[k] for k in keys}, indent=1))
 
 
 if __name__ == "__main__":

@@ -105,5 +105,102 @@
     "speed_rpm": -0.0001,
     "process_k": -0.0024,
     "temperature_gap_k": -0.012
+  },
+  "drift_train_to_test": {
+    "type_m": {
+      "index": 0.0,
+      "verdict": "stable"
+    },
+    "type_h": {
+      "index": 0.0,
+      "verdict": "stable"
+    },
+    "air_k": {
+      "index": 4.8087,
+      "verdict": "changed"
+    },
+    "process_k": {
+      "index": 2.2787,
+      "verdict": "changed"
+    },
+    "speed_rpm": {
+      "index": 0.007,
+      "verdict": "stable"
+    },
+    "torque_nm": {
+      "index": 0.008,
+      "verdict": "stable"
+    },
+    "wear_min": {
+      "index": 0.0061,
+      "verdict": "stable"
+    },
+    "temperature_gap_k": {
+      "index": 4.9701,
+      "verdict": "changed"
+    },
+    "power_w": {
+      "index": 0.0079,
+      "verdict": "stable"
+    },
+    "strain_nm_min": {
+      "index": 0.0045,
+      "verdict": "stable"
+    }
+  },
+  "calibration": [
+    {
+      "predicted": "0% to 1%",
+      "runs": 1441,
+      "mean_predicted": 0.0006,
+      "observed": 0.0056
+    },
+    {
+      "predicted": "1% to 5%",
+      "runs": 24,
+      "mean_predicted": 0.0271,
+      "observed": 0.0
+    },
+    {
+      "predicted": "5% to 20%",
+      "runs": 13,
+      "mean_predicted": 0.1122,
+      "observed": 0.0
+    },
+    {
+      "predicted": "20% to 50%",
+      "runs": 1,
+      "mean_predicted": 0.4434,
+      "observed": 1.0
+    },
+    {
+      "predicted": "50% to 100%",
+      "runs": 21,
+      "mean_predicted": 0.9141,
+      "observed": 0.9524
+    }
+  ],
+  "tool_change": {
+    "chosen_on_training_runs": {
+      "limit_min": 225.0,
+      "failures_left": 21,
+      "failures_avoided": 10,
+      "runs_needing_a_change": 65,
+      "cost": 275
+    },
+    "on_test_runs": {
+      "limit_min": 225.0,
+      "failures_left": 7,
+      "failures_avoided": 0,
+      "runs_needing_a_change": 11,
+      "cost": 81
+    },
+    "no_policy_on_test_runs": {
+      "limit_min": 10000,
+      "failures_left": 7,
+      "failures_avoided": 0,
+      "runs_needing_a_change": 0,
+      "cost": 70
+    }
   }
 }
