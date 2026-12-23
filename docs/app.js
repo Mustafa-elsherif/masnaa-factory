@@ -168,6 +168,12 @@
         return run;
       });
       importance(results.importance);
+      const names = { air_k: "Air temperature", process_k: "Process temperature", temperature_gap_k: "Temperature gap", torque_nm: "Torque", speed_rpm: "Speed", wear_min: "Tool wear", power_w: "Power", strain_nm_min: "Strain" };
+      $("drift").replaceChildren(...Object.entries(names).map(([k, label]) => {
+        const d = results.drift_train_to_test[k], card = el("div", undefined, d.verdict);
+        card.append(el("span", label), el("b", d.index.toFixed(2)), el("em", d.verdict));
+        return card;
+      }));
       // Open on the first stretch of 60 runs that holds two failures, so the board starts busy.
       let start = 0;
       for (let i = 0; i + 60 <= runs.length; i += MACHINES)

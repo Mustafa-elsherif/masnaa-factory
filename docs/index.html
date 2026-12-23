@@ -63,6 +63,12 @@
       <ol id="alarm-list" class="alarms"><li class="quiet">No alarms yet.</li></ol>
     </section>
 
+    <section class="glass panel drift-panel">
+      <h2>Has the line changed since training?</h2>
+      <div id="drift" class="drift"></div>
+      <p class="note">Population stability of each reading, training runs against the replayed runs. Temperatures wander slowly, so the model leans on readings that stay put.</p>
+    </section>
+
     <section id="model" class="glass panel model-panel">
       <h2>What the model looks at</h2>
       <div id="importance" class="importance"></div>

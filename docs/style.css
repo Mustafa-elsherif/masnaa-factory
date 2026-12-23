@@ -58,6 +58,13 @@ input[type=range]{width:160px;max-width:100%;accent-color:var(--accent);min-heig
 .figures{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .alarm-panel{grid-column:span 7}
 .model-panel{grid-column:span 5}
+.drift-panel{grid-column:1/-1}
+.drift{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
+.drift div{padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);display:grid;gap:2px}
+.drift span{font-size:13px;color:var(--soft)}
+.drift b{font-size:20px;font-weight:600}
+.drift em{font-style:normal;font-size:12px;color:var(--ok)}
+.drift .changed em{color:var(--warn)}
 .tile{padding:20px 24px}
 .big{margin:.25em 0 0;font-size:clamp(28px,3.2vw,38px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
 .note{margin:.4em 0 0;font-size:13px;color:var(--soft)}
@@ -97,5 +104,6 @@ input[type=range]{width:160px;max-width:100%;accent-color:var(--accent);min-heig
 a{color:var(--ink)}
 
 @media(max-width:1100px){.machines{grid-template-columns:repeat(3,minmax(0,1fr))}.risk-panel,.cost-panel,.alarm-panel,.model-panel{grid-column:1/-1}.figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.drift{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr)}.rail{flex-direction:row;justify-content:space-around;position:static;border-radius:28px}.rail a{width:44px;height:44px}.board{padding:10px;gap:12px;border-radius:28px}.machines{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.figures{gap:12px}.tile{padding:16px}.importance div{grid-template-columns:7em minmax(0,1fr) 3em}}
 @media(prefers-reduced-motion:reduce){.arc,.meter b,.machine{transition:none}}
