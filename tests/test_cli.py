@@ -40,3 +40,11 @@ def run_drift(tmp_path, body):
     path = tmp_path / "runs.csv"
     path.write_text(GOOD + body, encoding="utf-8")
     return main(["drift", str(path)])
+
+
+def test_the_example_file_raises_alarms(capsys):
+    from pathlib import Path
+
+    example = Path(__file__).resolve().parent.parent / "examples" / "line.csv"
+    assert main(["score", str(example), "--json"]) == 0
+    assert sum(r["alarm"] for r in json.loads(capsys.readouterr().out)) >= 3
