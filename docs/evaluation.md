@@ -39,6 +39,8 @@ A run can fail in two modes at once, so the column adds up to more than 29. Tool
 
 ## Confidence
 
+![Stated risk against the share of runs that failed](calibration.png)
+
 On the test, runs given more than 50% risk failed 95% of the time (20 of 21). Runs given under 1% failed 0.6% of the time, more often than the model's 0.06%. Most of these are tool wear failures.
 
 ## Drift
