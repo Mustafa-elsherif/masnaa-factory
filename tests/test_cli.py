@@ -28,3 +28,15 @@ def test_scores_and_reasons(tmp_path, capsys):
 def test_bad_rows_name_the_problem(tmp_path, capsys, body):
     assert run(tmp_path, body) == 2
     assert "masnaa:" in capsys.readouterr().err
+
+
+def test_drift_flags_a_changed_line(tmp_path, capsys):
+    hot = "".join(f"L,330,345,{1400 + i},40,{i}\n" for i in range(200))
+    assert run_drift(tmp_path, hot) == 1
+    assert "changed" in capsys.readouterr().out
+
+
+def run_drift(tmp_path, body):
+    path = tmp_path / "runs.csv"
+    path.write_text(GOOD + body, encoding="utf-8")
+    return main(["drift", str(path)])
