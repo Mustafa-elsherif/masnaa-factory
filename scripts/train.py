@@ -76,11 +76,16 @@ def main() -> None:
                         "caught": int((alarm & (test.modes[:, i] == 1)).sum())}
         for i, m in enumerate(MODES)
     }  # fmt: skip
-    importance = permutation_importance(model, make(valid), valid.failed,
-                                        scoring="average_precision", n_repeats=10, random_state=7)  # fmt: skip
-    report["importance"] = dict(sorted(
-        ((n, round(float(v), 4)) for n, v in zip(features.NAMES, importance.importances_mean,
-                                                  strict=True)), key=lambda kv: -kv[1]))  # fmt: skip
+    importance = permutation_importance(
+        model,
+        make(valid),
+        valid.failed,
+        scoring="average_precision",
+        n_repeats=10,
+        random_state=7,
+    ).importances_mean
+    ranked = sorted(zip(features.NAMES, importance, strict=True), key=lambda kv: -kv[1])
+    report["importance"] = {name: round(float(value), 4) for name, value in ranked}
     payload = trees.export(model, features.NAMES)
     payload["threshold"] = threshold
     payload["costs"] = report["costs"]
