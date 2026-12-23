@@ -1,0 +1,109 @@
+{
+  "runs": {
+    "train": 7000,
+    "valid": 1500,
+    "test": 1500
+  },
+  "failures": {
+    "train": 278,
+    "valid": 32,
+    "test": 29
+  },
+  "costs": {
+    "missed_failure": 10,
+    "inspection": 1
+  },
+  "models": {
+    "Logistic regression, raw readings": {
+      "valid_average_precision": 0.432,
+      "test_average_precision": 0.395,
+      "test_ci95": [
+        0.235,
+        0.587
+      ],
+      "threshold": 0.0796,
+      "test": {
+        "failures": 29,
+        "caught": 14,
+        "missed": 15,
+        "false_alarms": 22,
+        "alarms_per_1000_runs": 24.0
+      }
+    },
+    "Boosted trees, raw readings": {
+      "valid_average_precision": 0.746,
+      "test_average_precision": 0.726,
+      "test_ci95": [
+        0.556,
+        0.868
+      ],
+      "threshold": 0.0411,
+      "test": {
+        "failures": 29,
+        "caught": 23,
+        "missed": 6,
+        "false_alarms": 39,
+        "alarms_per_1000_runs": 41.3
+      }
+    },
+    "Boosted trees, raw and physics": {
+      "valid_average_precision": 0.834,
+      "test_average_precision": 0.788,
+      "test_ci95": [
+        0.64,
+        0.914
+      ],
+      "threshold": 0.1259,
+      "test": {
+        "failures": 29,
+        "caught": 21,
+        "missed": 8,
+        "false_alarms": 7,
+        "alarms_per_1000_runs": 18.7
+      }
+    },
+    "Author's rules, three modes": {
+      "test": {
+        "failures": 29,
+        "caught": 21,
+        "missed": 8,
+        "false_alarms": 0,
+        "alarms_per_1000_runs": 14.0
+      }
+    }
+  },
+  "by_mode": {
+    "tool wear": {
+      "failures": 7,
+      "caught": 1
+    },
+    "heat dissipation": {
+      "failures": 0,
+      "caught": 0
+    },
+    "power": {
+      "failures": 7,
+      "caught": 7
+    },
+    "overstrain": {
+      "failures": 17,
+      "caught": 17
+    },
+    "random": {
+      "failures": 0,
+      "caught": 0
+    }
+  },
+  "importance": {
+    "power_w": 0.4336,
+    "strain_nm_min": 0.2588,
+    "wear_min": 0.0787,
+    "type_m": 0.0253,
+    "torque_nm": 0.0133,
+    "air_k": 0.0067,
+    "type_h": 0.003,
+    "speed_rpm": -0.0001,
+    "process_k": -0.0024,
+    "temperature_gap_k": -0.012
+  }
+}
