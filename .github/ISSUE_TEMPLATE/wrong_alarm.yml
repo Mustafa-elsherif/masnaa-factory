@@ -1,0 +1,11 @@
+name: Wrong alarm
+description: A run that should or should not have raised an alarm
+labels: [quality]
+body:
+  - type: textarea
+    id: run
+    attributes: { label: The run, description: "One line in the columns from `masnaa columns`." }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected, and why }
