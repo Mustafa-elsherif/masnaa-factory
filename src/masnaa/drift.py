@@ -24,6 +24,30 @@ def verdict(value: float) -> str:
     return "changed" if value > CHANGED else "watch" if value > WATCH else "stable"
 
 
+def profile(reference: np.ndarray, names: tuple[str, ...], bins: int = 10) -> dict:
+    """Bin edges and shares of the training runs, small enough to ship with the model."""
+    out = {}
+    for i, name in enumerate(names):
+        edges = np.unique(np.quantile(reference[:, i], np.linspace(0, 1, bins + 1)))
+        inner = edges[1:-1]
+        shares = np.histogram(reference[:, i], np.r_[-np.inf, inner, np.inf])[0] / len(reference)
+        out[name] = {"edges": [round(float(e), 6) for e in inner],
+                     "shares": [round(float(s), 6) for s in shares]}  # fmt: skip
+    return out
+
+
+def against_profile(stored: dict, current: np.ndarray, names: tuple[str, ...]) -> dict:
+    """The same index as ``stability``, from the shipped profile instead of the raw runs."""
+    result = {}
+    for i, name in enumerate(names):
+        edges = np.r_[-np.inf, stored[name]["edges"], np.inf]
+        expected = np.clip(np.array(stored[name]["shares"]), 1e-4, None)
+        actual = np.clip(np.histogram(current[:, i], edges)[0] / len(current), 1e-4, None)
+        value = float(np.sum((actual - expected) * np.log(actual / expected)))
+        result[name] = {"index": round(value, 4), "verdict": verdict(value)}
+    return result
+
+
 def report(reference: np.ndarray, current: np.ndarray, names: tuple[str, ...]) -> dict:
     return {
         name: {"index": round(v, 4), "verdict": verdict(v)}

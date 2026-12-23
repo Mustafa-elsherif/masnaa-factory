@@ -105,6 +105,8 @@ def main() -> None:
         "on_test_runs": tools.policy_cost(test, chosen["limit_min"], args.alarm, args.miss),
         "no_policy_on_test_runs": tools.policy_cost(test, 10_000, args.alarm, args.miss),
     }
+    profile = drift.profile(features.both(train), features.NAMES)
+    (ROOT / "src" / "masnaa" / "profile.json").write_text(json.dumps(profile) + "\n")
     payload = trees.export(model, features.NAMES)
     payload["threshold"] = threshold
     payload["costs"] = report["costs"]
