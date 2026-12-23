@@ -28,8 +28,13 @@ def policy_cost(data: Readings, limit: float, change: float, failure: float) -> 
     avoided = int(np.sum(failures & beyond))
     left = int(np.sum(failures & ~beyond))
     changes = int(np.sum(beyond))
-    return {"limit_min": limit, "failures_left": left, "failures_avoided": avoided,
-            "runs_needing_a_change": changes, "cost": changes * change + left * failure}  # fmt: skip
+    return {
+        "limit_min": limit,
+        "failures_left": left,
+        "failures_avoided": avoided,
+        "runs_needing_a_change": changes,
+        "cost": changes * change + left * failure,
+    }
 
 
 def best_limit(data: Readings, change: float, failure: float) -> dict:
