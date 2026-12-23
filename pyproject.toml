@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "masnaa-factory"
+version = "0.1.0"
+description = "Predicts machine failures early enough to plan the repair, and shows why"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Mustafa ElSherif" }]
+keywords = ["predictive-maintenance", "industry-4.0", "machine-learning", "gradient-boosting", "explainable-ai"]
+dependencies = ["numpy>=1.26", "scikit-learn>=1.4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "matplotlib>=3.8"]
+
+[project.scripts]
+masnaa = "masnaa.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/masnaa"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+per-file-ignores = { "tests/*" = ["S101", "S603", "S607"], "scripts/*" = ["S310"] }
