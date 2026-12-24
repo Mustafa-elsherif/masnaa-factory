@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "masnaa-factory"
-version = "0.1.0"
+version = "0.2.0"
 description = "Predicts machine failures early enough to plan the repair, and shows why"
 readme = "README.md"
 requires-python = ">=3.11"
