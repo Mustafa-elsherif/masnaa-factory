@@ -8,7 +8,13 @@ Predicts machine failures early enough to plan the repair, and shows why.
 
 A line monitor for milling machines. A model trained on earlier runs rates every new run's risk of failure, names the reading behind it, and raises an alarm when inspecting is cheaper than risking a breakdown. The page runs the model in your browser on 1,500 runs it never saw.
 
-![The monitor: six machines, a risk chart, the alarm level and running totals](docs/screen.png)
+[**Open the line monitor**](https://mustafa-elsherif.github.io/masnaa-factory/) · [Evaluation](docs/evaluation.md) · [Model card](docs/model_card.md)
+
+![The monitor over a real CNC mill: six machines with steel nameplates, the risk chart, the alarm dial and running totals](docs/images/monitor.webp)
+
+*Masnaa* (مصنع) is Arabic for a factory. The monitor is glass laid over the shop floor itself: a photograph of a CNC mill cutting brass under coolant, out of focus behind the panels and sharp in the header. Each machine wears a steel nameplate, and a machine in alarm gets the yellow and black hazard band of a factory floor.
+
+<p align="center"><img src="docs/images/phone.webp" width="300" alt="The monitor on a phone"></p>
 
 ## Results
 
@@ -58,3 +64,5 @@ Design notes are in [architecture](docs/architecture.md), the data's origin in [
 ## Credits
 
 Data: S. Matzka, AI4I 2020 Predictive Maintenance Dataset, UCI, CC BY 4.0. Code: MIT, Mustafa ElSherif.
+
+Photograph: CNC milling by Impressionmanufacturer, CC BY-SA 4.0. Typeface: Barlow, SIL Open Font License. See [CREDITS.md](CREDITS.md).
