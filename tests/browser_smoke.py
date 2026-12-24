@@ -1,7 +1,6 @@
 """Open the page on a phone and a desktop size, and use every control."""
 
 import os
-import shutil
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
@@ -26,6 +25,9 @@ def exercise(page, port, width):
     page.dispatch_event("#ratio", "input")
     assert page.inner_text("#ratio-label") == "40"
     assert page.locator("#drift div").count() == 8
+    # The photograph and the typeface come from the site itself.
+    assert page.evaluate("document.querySelector('.shot img').naturalWidth") > 0
+    assert page.evaluate("document.fonts.check('600 40px BarlowC')")
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     assert not errors, errors
 
@@ -35,8 +37,7 @@ if __name__ == "__main__":
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as http:
         Thread(target=http.serve_forever, daemon=True).start()
         with sync_playwright() as p:
-            browser = p.chromium.launch(executable_path=os.getenv("CHROME_BIN")
-                                        or shutil.which("google-chrome"))  # fmt: skip
+            browser = p.chromium.launch(channel=os.getenv("BROWSER_CHANNEL") or None)
             for width, height in ((390, 844), (1280, 900)):
                 tab = browser.new_page(viewport={"width": width, "height": height})
                 exercise(tab, http.server_port, width)
