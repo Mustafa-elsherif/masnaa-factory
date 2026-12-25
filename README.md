@@ -20,6 +20,8 @@ A line monitor for milling machines. A model trained on earlier runs rates every
 
 On the last 1,500 runs, with a missed failure costing as much as 10 inspections:
 
+![Failures caught, by kind. In later runs that it never saw. A run can fail in two ways at once, so the kinds add up to more than 29.](docs/diagrams/results.webp)
+
 | | |
 |---|---|
 | Failures caught | 21 of 29 |
@@ -45,6 +47,8 @@ python -m http.server --directory docs 8000
 `masnaa columns` prints the columns your own file needs. To retrain: `pip install -e ".[dev]"` and `python scripts/train.py`.
 
 ## How it works
+
+![How it works. Readings: Speed, torque, temperatures and tool wear. Physics: Temperature gap, power and strain. Boosted trees: Trained on earlier runs only. Cost: Is looking cheaper than breaking down? (No: carry on). Alarm: With the reading that caused it.](docs/diagrams/how-it-works.webp)
 
 | Step | File |
 |---|---|
